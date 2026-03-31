@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tropical Sun – solárium a kolagenárium v Uherském Hradišti. Ergoline přístroje, prémiová kosmetika, profesionální obsluha. Františkánská 1333." />
+  <title>Tropical Sun – Solárium &amp; Kolagenárium Uherské Hradiště</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Karla:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Karla', sans-serif;
+      background: #150928;
+      color: #FFF3E6;
+      overflow-x: hidden;
+    }
+
+    /* ── CSS VARIABLES ── */
+    :root {
+      --deep: #150928;
+      --mid: #2A1050;
+      --card: #1E0B3D;
+      --gold: #F4A526;
+      --gold-light: #FFD085;
+      --coral: #FF6B6B;
+      --ivory: #FFF3E6;
+      --ivory-dim: rgba(255,243,230,0.7);
+      --gold-glow: rgba(244,165,38,0.25);
+      --radius: 16px;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ── TYPOGRAPHY ── */
+    h1, h2, h3, h4 { font-family: 'Josefin Sans', sans-serif; }
+    h1 { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; }
+    h2 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 600; letter-spacing: 0.02em; }
+    h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: 0.05em; }
+    p { font-size: 1.05rem; line-height: 1.75; color: var(--ivory-dim); }
+
+    .section-label {
+      display: inline-block;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      padding: 0.3rem 0.9rem;
+      border: 1px solid rgba(244,165,38,0.35);
+      border-radius: 999px;
+    }
+
+    /* ── LAYOUT ── */
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 6rem 0; }
+
+    /* ── ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ══════════════════════════════════════
+       NAVIGATION
+    ══════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 1.5rem;
+      background: rgba(21,9,40,0.7);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(244,165,38,0.08);
+      transition: background var(--transition);
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, #F4A526, #FF6B6B);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-icon svg { width: 22px; height: 22px; }
+    .logo-text {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ivory);
+      letter-spacing: 0.02em;
+    }
+    .logo-text span { color: var(--gold); }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      text-decoration: none;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); background: rgba(244,165,38,0.08); }
+    .nav-cta {
+      background: linear-gradient(135deg, #F4A526, #e8920f) !important;
+      color: #150928 !important;
+      font-weight: 700 !important;
+      padding: 0.5rem 1.1rem !important;
+    }
+    .nav-cta:hover { background: linear-gradient(135deg, #FFD085, #F4A526) !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      border: none;
+      background: none;
+      z-index: 110;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--ivory);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: rgba(21,9,40,0.97);
+      backdrop-filter: blur(24px);
+      padding: 1.5rem;
+      z-index: 99;
+      border-bottom: 1px solid rgba(244,165,38,0.12);
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-decoration: none;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(244,165,38,0.08);
+      transition: color var(--transition);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    /* Aurora background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 60% 40%, rgba(244,165,38,0.18) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 50% at 20% 70%, rgba(255,107,107,0.12) 0%, transparent 55%),
+                  radial-gradient(ellipse 80% 80% at 50% 50%, rgba(42,16,80,0.4) 0%, transparent 70%),
+                  #150928;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F4A526' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Floating glow orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: float 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 420px; height: 420px;
+      background: rgba(244,165,38,0.12);
+      top: -100px; right: 5%;
+      animation-delay: 0s;
+    }
+    .orb-2 {
+      width: 300px; height: 300px;
+      background: rgba(255,107,107,0.1);
+      bottom: 5%; left: 10%;
+      animation-delay: -3s;
+    }
+    .orb-3 {
+      width: 200px; height: 200px;
+      background: rgba(244,165,38,0.08);
+      top: 40%; left: 40%;
+      animation-delay: -6s;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 8rem 1.5rem 4rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(244,165,38,0.1);
+      border: 1px solid rgba(244,165,38,0.25);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      background: linear-gradient(135deg, var(--ivory) 30%, var(--gold-light) 70%, var(--coral) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--ivory-dim);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #150928;
+      background: linear-gradient(135deg, #F4A526, #e8920f);
+      padding: 0.95rem 1.75rem;
+      border-radius: 10px;
+      min-height: 48px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(244,165,38,0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ivory);
+      background: rgba(255,243,230,0.06);
+      border: 1px solid rgba(255,243,230,0.18);
+      padding: 0.95rem 1.75rem;
+      border-radius: 10px;
+      min-height: 48px;
+      transition: all var(--transition);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,243,230,0.1);
+      border-color: rgba(244,165,38,0.4);
+      color: var(--gold);
+    }
+
+    .hero-scroll {
+      margin-top: 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ivory-dim);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(244,165,38,0.5), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.5); opacity: 0.4; }
+    }
+
+    /* ══════════════════════════════════════
+       TRUST BAR (stats)
+    ══════════════════════════════════════ */
+    #trust {
+      padding: 0;
+      background: rgba(42,16,80,0.4);
+      border-top: 1px solid rgba(244,165,38,0.08);
+      border-bottom: 1px solid rgba(244,165,38,0.08);
+    }
+    .trust-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      divide-x: 1px;
+    }
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-right: 1px solid rgba(244,165,38,0.08);
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-num {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .trust-label {
+      font-size: 0.85rem;
+      color: var(--ivory-dim);
+      letter-spacing: 0.03em;
+    }
+
+    /* ══════════════════════════════════════
+       SERVICES (Kabinky)
+    ══════════════════════════════════════ */
+    #kabinky { background: var(--deep); }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .section-header h2 { color: var(--ivory); margin-bottom: 0.75rem; }
+    .section-header p { max-width: 540px; margin: 0 auto; }
+
+    .kabinky-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .kabinka-card {
+      background: var(--card);
+      border: 1px solid rgba(244,165,38,0.1);
+      border-radius: var(--radius);
+      padding: 2.25rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      cursor: default;
+    }
+    .kabinka-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--coral));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .kabinka-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(244,165,38,0.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 40px rgba(244,165,38,0.08);
+    }
+    .kabinka-card:hover::before { transform: scaleX(1); }
+
+    .kabinka-card.featured {
+      border-color: rgba(244,165,38,0.25);
+      background: linear-gradient(145deg, #1E0B3D, #2A1050);
+    }
+    .featured-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: linear-gradient(135deg, var(--gold), #e8920f);
+      color: #150928;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .kabinka-icon {
+      width: 50px; height: 50px;
+      background: linear-gradient(135deg, rgba(244,165,38,0.15), rgba(255,107,107,0.1));
+      border: 1px solid rgba(244,165,38,0.2);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .kabinka-icon svg { width: 24px; height: 24px; }
+
+    .kabinka-num {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .kabinka-name {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .kabinka-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .price-big {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .price-unit {
+      font-size: 0.85rem;
+      color: var(--ivory-dim);
+    }
+
+    .kabinka-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .kabinka-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--ivory-dim);
+    }
+    .kabinka-features li::before {
+      content: '';
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════════════
+       WHY US
+    ══════════════════════════════════════ */
+    #proc-nas {
+      background: linear-gradient(180deg, var(--deep) 0%, #0F061E 100%);
+    }
+
+    .proc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .proc-item {
+      background: rgba(42,16,80,0.35);
+      border: 1px solid rgba(244,165,38,0.08);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .proc-item:hover {
+      border-color: rgba(244,165,38,0.2);
+      background: rgba(42,16,80,0.5);
+    }
+
+    .proc-check {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, rgba(244,165,38,0.2), rgba(255,107,107,0.1));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .proc-check svg { width: 18px; height: 18px; }
+
+    .proc-text h4 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.03em;
+    }
+    .proc-text p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--ivory-dim);
+      margin: 0;
+    }
+
+    /* ══════════════════════════════════════
+       PRICING
+    ══════════════════════════════════════ */
+    #cenik { background: #0F061E; }
+
+    .cenik-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .cenik-block {
+      background: var(--card);
+      border: 1px solid rgba(244,165,38,0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .cenik-block-header {
+      background: linear-gradient(135deg, rgba(244,165,38,0.12), rgba(255,107,107,0.06));
+      border-bottom: 1px solid rgba(244,165,38,0.12);
+      padding: 1.5rem 2rem;
+    }
+    .cenik-block-header h3 {
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .cenik-block-header p {
+      font-size: 0.82rem;
+      color: var(--ivory-dim);
+      margin: 0;
+    }
+
+    .cenik-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cenik-table th {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      padding: 1rem 2rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(244,165,38,0.06);
+    }
+    .cenik-table td {
+      padding: 1rem 2rem;
+      font-size: 0.95rem;
+      color: var(--ivory);
+      border-bottom: 1px solid rgba(244,165,38,0.04);
+    }
+    .cenik-table tr:last-child td { border-bottom: none; }
+    .cenik-table .highlight { color: var(--gold); font-weight: 600; }
+    .cenik-table .bonus {
+      color: var(--coral);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .cenik-note {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--ivory-dim);
+    }
+
+    /* ══════════════════════════════════════
+       KOSMETIKA
+    ══════════════════════════════════════ */
+    #kosmetika { background: var(--deep); }
+
+    .kosmetika-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .kosmetika-card {
+      background: var(--card);
+      border: 1px solid rgba(244,165,38,0.1);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .kosmetika-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(244,165,38,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .kosmetika-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(244,165,38,0.25);
+    }
+
+    .kosmetika-brand {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    .kosmetika-card h3 { color: var(--ivory); font-size: 1rem; margin-bottom: 0.75rem; }
+    .kosmetika-card p { font-size: 0.92rem; margin: 0; }
+
+    /* ══════════════════════════════════════
+       TIPY (Accordion)
+    ══════════════════════════════════════ */
+    #tipy { background: #0F061E; }
+
+    .tipy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .tip-item {
+      background: rgba(42,16,80,0.3);
+      border: 1px solid rgba(244,165,38,0.07);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .tip-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      cursor: pointer;
+      transition: background var(--transition);
+      list-style: none;
+      user-select: none;
+      min-height: 44px;
+    }
+    .tip-header:hover { background: rgba(244,165,38,0.06); }
+
+    .tip-num {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 22px;
+      letter-spacing: 0.05em;
+    }
+    .tip-text {
+      font-size: 0.88rem;
+      color: var(--ivory);
+      flex: 1;
+      line-height: 1.4;
+    }
+    .tip-arrow {
+      color: var(--gold);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+    details[open] .tip-arrow { transform: rotate(180deg); }
+
+    .tip-body {
+      padding: 0 1.25rem 1.1rem 3.5rem;
+      font-size: 0.85rem;
+      color: var(--ivory-dim);
+      line-height: 1.65;
+    }
+
+    /* ══════════════════════════════════════
+       GALERIE
+    ══════════════════════════════════════ */
+    #galerie { background: var(--deep); }
+
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .galerie-item {
+      aspect-ratio: 4/3;
+      background: var(--card);
+      border: 1px solid rgba(244,165,38,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .galerie-item:hover {
+      transform: scale(1.02);
+      border-color: rgba(244,165,38,0.25);
+    }
+    .galerie-item.large {
+      grid-column: span 2;
+      aspect-ratio: 16/7;
+    }
+    .galerie-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(244,165,38,0.3);
+    }
+    .galerie-placeholder svg { width: 36px; height: 36px; }
+    .galerie-placeholder span {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .galerie-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(21,9,40,0.9), transparent);
+      padding: 1rem 1.25rem 0.75rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ivory);
+    }
+
+    /* ══════════════════════════════════════
+       KONTAKT
+    ══════════════════════════════════════ */
+    #kontakt { background: #0F061E; }
+
+    .kontakt-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .kontakt-info h2 {
+      color: var(--ivory);
+      margin-bottom: 0.75rem;
+    }
+    .kontakt-info > p {
+      margin-bottom: 2.5rem;
+    }
+
+    .kontakt-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .kontakt-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: rgba(42,16,80,0.3);
+      border: 1px solid rgba(244,165,38,0.08);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      text-decoration: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .kontakt-card:hover {
+      border-color: rgba(244,165,38,0.22);
+      background: rgba(42,16,80,0.5);
+    }
+    .kontakt-card-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, rgba(244,165,38,0.15), rgba(255,107,107,0.08));
+      border: 1px solid rgba(244,165,38,0.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .kontakt-card-icon svg { width: 18px; height: 18px; }
+    .kontakt-card-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .kontakt-card-value {
+      font-size: 1rem;
+      color: var(--ivory);
+      line-height: 1.4;
+    }
+
+    /* Opening hours */
+    .hodiny-block {
+      background: var(--card);
+      border: 1px solid rgba(244,165,38,0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .hodiny-header {
+      background: linear-gradient(135deg, rgba(244,165,38,0.12), rgba(255,107,107,0.06));
+      border-bottom: 1px solid rgba(244,165,38,0.1);
+      padding: 1.25rem 1.75rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hodiny-header svg { width: 18px; height: 18px; color: var(--gold); }
+    .hodiny-header h3 {
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hodiny-table { width: 100%; }
+    .hodiny-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.75rem;
+      border-bottom: 1px solid rgba(244,165,38,0.04);
+      font-size: 0.9rem;
+    }
+    .hodiny-row:last-child { border-bottom: none; }
+    .hodiny-day { color: var(--ivory-dim); }
+    .hodiny-time { color: var(--ivory); font-weight: 500; }
+    .hodiny-closed { color: rgba(255,107,107,0.6); font-size: 0.82rem; letter-spacing: 0.05em; }
+    .hodiny-note {
+      padding: 0.75rem 1.75rem;
+      font-size: 0.8rem;
+      color: var(--gold);
+      background: rgba(244,165,38,0.05);
+      font-style: italic;
+    }
+
+    .hodiny-summer {
+      margin-top: 1.25rem;
+    }
+    .summer-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      background: #0A041A;
+      border-top: 1px solid rgba(244,165,38,0.08);
+      padding: 3rem 1.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand p {
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      max-width: 280px;
+    }
+    .footer-col h4 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      color: var(--ivory-dim);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      max-width: 1160px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(244,165,38,0.06);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255,243,230,0.3);
+      margin: 0;
+    }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE — TABLET
+    ══════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .kabinky-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .proc-grid { grid-template-columns: 1fr 1fr; }
+      .cenik-layout { grid-template-columns: 1fr; }
+      .kosmetika-grid { grid-template-columns: 1fr; }
+      .tipy-grid { grid-template-columns: 1fr; }
+      .galerie-grid { grid-template-columns: 1fr 1fr; }
+      .galerie-item.large { grid-column: span 2; }
+      .kontakt-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .trust-inner { grid-template-columns: 1fr; }
+      .trust-item { border-right: none; border-bottom: 1px solid rgba(244,165,38,0.08); }
+      .trust-item:last-child { border-bottom: none; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE — MOBILE
+    ══════════════════════════════════════ */
+    @media (max-width: 640px) {
+      /* Show hamburger, hide desktop nav */
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      section { padding: 4rem 0; }
+
+      .hero-content { padding: 7rem 1.25rem 3rem; }
+      h1 { font-size: clamp(2rem, 9vw, 3rem); }
+      h2 { font-size: clamp(1.5rem, 6vw, 2rem); }
+
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-secondary {
+        justify-content: center;
+        min-height: 52px;
+        font-size: 0.9rem;
+      }
+
+      .trust-inner { grid-template-columns: 1fr; }
+      .trust-item {
+        padding: 1.5rem;
+        border-right: none;
+        border-bottom: 1px solid rgba(244,165,38,0.08);
+      }
+
+      .kabinky-grid { grid-template-columns: 1fr; max-width: 100%; }
+      .kabinka-card { padding: 1.75rem 1.5rem; }
+
+      .proc-grid { grid-template-columns: 1fr; }
+
+      .cenik-layout { grid-template-columns: 1fr; }
+      .cenik-table th, .cenik-table td { padding: 0.85rem 1.25rem; font-size: 0.88rem; }
+
+      .kosmetika-grid { grid-template-columns: 1fr; }
+      .kosmetika-card { padding: 1.75rem; }
+
+      .tipy-grid { grid-template-columns: 1fr; }
+
+      .galerie-grid { grid-template-columns: 1fr; }
+      .galerie-item.large { grid-column: span 1; aspect-ratio: 4/3; }
+
+      .kontakt-layout { grid-template-columns: 1fr; }
+
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      /* Touch-friendly inputs */
+      .tip-header { padding: 1rem 1rem; min-height: 52px; }
+
+      /* No horizontal overflow */
+      .kabinka-price { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 375px) {
+      .logo-text { font-size: 1.3rem; }
+      h1 { font-size: 1.9rem; }
+      .hero-content { padding: 6.5rem 1rem 2.5rem; }
+      section { padding: 3rem 0; }
+      .container { padding: 0 1rem; }
+    }
+
+    /* Prevent horizontal scroll globally */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#hero" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </div>
+        <span class="logo-text">Tropical<span>Sun</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#kabinky">Kabinky</a></li>
+        <li><a href="#proc-nas">O nás</a></li>
+        <li><a href="#cenik">Ceník</a></li>
+        <li><a href="#kosmetika">Kosmetika</a></li>
+        <li><a href="#tipy">Tipy</a></li>
+        <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#kabinky" onclick="closeMobileNav()">Kabinky</a>
+    <a href="#proc-nas" onclick="closeMobileNav()">O nás</a>
+    <a href="#cenik" onclick="closeMobileNav()">Ceník</a>
+    <a href="#kosmetika" onclick="closeMobileNav()">Kosmetika</a>
+    <a href="#tipy" onclick="closeMobileNav()">Tipy &amp; rady</a>
+    <a href="#kontakt" onclick="closeMobileNav()">Kontakt</a>
+  </div>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">Solárium &amp; Kolagenárium — Uherské Hradiště</div>
+      <h1 class="hero-title">Dokonalé opálení<br>celý rok</h1>
+      <p class="hero-sub">
+        Prémiové Ergoline přístroje, profesionální obsluha a klimatizované studio
+        přímo v srdci Uherského Hradiště.
+      </p>
+      <div class="hero-actions">
+        <a href="#cenik" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-3"/><path d="M9 15h3l8.5-8.5a1.5 1.5 0 0 0-3-3L9 12v3"/></svg>
+          Zobrazit ceník
+        </a>
+        <a href="#kontakt" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Kde nás najdete
+        </a>
+      </div>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        <span>Přejít dolů</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRUST BAR ═══ -->
+  <div id="trust">
+    <div class="trust-inner">
+      <div class="trust-item reveal">
+        <div class="trust-num">3</div>
+        <div class="trust-label">Ergoline kabinky</div>
+      </div>
+      <div class="trust-item reveal reveal-delay-1">
+        <div class="trust-num">6×</div>
+        <div class="trust-label">Otevřeno v týdnu</div>
+      </div>
+      <div class="trust-item reveal reveal-delay-2">
+        <div class="trust-num">2</div>
+        <div class="trust-label">Prémiové kosmetické řady</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KABINKY ═══ -->
+  <section id="kabinky">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Naše vybavení</div>
+        <h2>Tři kabinky Ergoline</h2>
+        <p>Německá prémiová značka Ergoline — přístroje se systémy AROMA, VITAL a AQUAFRESH pro dokonalý zážitek z opalování.</p>
+      </div>
+
+      <div class="kabinky-grid">
+        <div class="kabinka-card featured reveal">
+          <div class="featured-badge">Top model</div>
+          <div class="kabinka-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="1.5">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div class="kabinka-num">Kabinka č. 1</div>
+          <div class="kabinka-name">Ergoline 900 Excellence IQ</div>
+          <div class="kabinka-price">
+            <span class="price-big">16</span>
+            <span class="price-unit">Kč / min</span>
+          </div>
+          <ul class="kabinka-features">
+            <li>Nejvýkonnější model</li>
+            <li>Systémy AROMA, VITAL, AQUAFRESH</li>
+            <li>Maximální intenzita záření</li>
+            <li>Ideální pro rychlé opálení</li>
+          </ul>
+        </div>
+
+        <div class="kabinka-card reveal reveal-delay-1">
+          <div class="kabinka-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="1.5">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+            </svg>
+          </div>
+          <div class="kabinka-num">Kabinka č. 2</div>
+          <div class="kabinka-name">Ergoline 700 Excellence Turbo Power</div>
+          <div class="kabinka-price">
+            <span class="price-big">14</span>
+            <span class="price-unit">Kč / min</span>
+          </div>
+          <ul class="kabinka-features">
+            <li>Turbo power technologie</li>
+            <li>Systémy AROMA, VITAL</li>
+            <li>Intenzivní a rovnoměrné opálení</li>
+            <li>Skvělý poměr cena/výkon</li>
+          </ul>
+        </div>
+
+        <div class="kabinka-card reveal reveal-delay-2">
+          <div class="kabinka-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="kabinka-num">Kabinka č. 3</div>
+          <div class="kabinka-name">Ergoline 600 Avantgarde</div>
+          <div class="kabinka-price">
+            <span class="price-big">13</span>
+            <span class="price-unit">Kč / min</span>
+          </div>
+          <ul class="kabinka-features">
+            <li>Klasický prémiový model</li>
+            <li>Šetrné opálení</li>
+            <li>Vhodné pro citlivou pokožku</li>
+            <li>Nejpříznivější cena</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROČ NÁS ═══ -->
+  <section id="proc-nas">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Proč Tropical Sun</div>
+        <h2>Co vám nabízíme</h2>
+        <p>Opálení v souladu s normami EU, příjemné prostředí a tým, kterému záleží na vašem pohodlí.</p>
+      </div>
+
+      <div class="proc-grid">
+        <div class="proc-item reveal">
+          <div class="proc-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <div class="proc-text">
+            <h4>Opálení dle norem EU</h4>
+            <p>Bezpečné opálení v souladu s evropskými standardy.</p>
+          </div>
+        </div>
+
+        <div class="proc-item reveal reveal-delay-1">
+          <div class="proc-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div class="proc-text">
+            <h4>Klimatizované studio</h4>
+            <p>Komfortní prostředí i v letních měsících.</p>
+          </div>
+        </div>
+
+        <div class="proc-item reveal reveal-delay-2">
+          <div class="proc-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+          </div>
+          <div class="proc-text">
+            <h4>Profesionální obsluha</h4>
+            <p>Poradíme vám s výběrem kabinky i kosmetiky.</p>
+          </div>
+        </div>
+
+        <div class="proc-item reveal">
+          <div class="proc-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div class="proc-text">
+            <h4>Prémiové přístroje Ergoline</h4>
+            <p>Německá kvalita se systémy AROMA, VITAL a AQUAFRESH.</p>
+          </div>
+        </div>
+
+        <div class="proc-item reveal reveal-delay-1">
+          <div class="proc-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="proc-text">
+            <h4>Moderní příjemné prostředí</h4>
+            <p>Čisté, upraveně zařízené studio pro váš maximální komfort.</p>
+          </div>
+        </div>
+
+        <div class="proc-item reveal reveal-delay-2">
+          <div class="proc-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="proc-text">
+            <h4>Solární kosmetika v prodeji</h4>
+            <p>Prémiové řady ART OF SUN a SCANSOLAR přímo u nás.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CENÍK ═══ -->
+  <section id="cenik">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Ceník</div>
+        <h2>Transparentní ceny</h2>
+        <p>Platba za minutu — platíte přesně tolik, kolik opravdu stráví čas v kabince. Včetně DPH.</p>
+      </div>
+
+      <div class="cenik-layout">
+        <div class="cenik-block reveal">
+          <div class="cenik-block-header">
+            <h3>Permanentky — Standard</h3>
+            <p>Nejlepší cena za předplacené kredity</p>
+          </div>
+          <table class="cenik-table">
+            <thead>
+              <tr>
+                <th>Zaplatíte</th>
+                <th>Bonus</th>
+                <th>Kredit celkem</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>500 Kč</td>
+                <td><span class="bonus">+10 %</span></td>
+                <td class="highlight">550 Kč</td>
+              </tr>
+              <tr>
+                <td>1 000 Kč</td>
+                <td><span class="bonus">+20 %</span></td>
+                <td class="highlight">1 200 Kč</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cenik-block reveal reveal-delay-1">
+          <div class="cenik-block-header">
+            <h3>Permanentky — Student</h3>
+            <p>Speciální bonus pro studenty</p>
+          </div>
+          <table class="cenik-table">
+            <thead>
+              <tr>
+                <th>Zaplatíte</th>
+                <th>Bonus</th>
+                <th>Kredit celkem</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>600 Kč</td>
+                <td><span class="bonus">+30 %</span></td>
+                <td class="highlight">780 Kč</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="cenik-note reveal">Všechny ceny jsou uvedeny včetně DPH.</p>
+    </div>
+  </section>
+
+  <!-- ═══ KOSMETIKA ═══ -->
+  <section id="kosmetika">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Kosmetika</div>
+        <h2>Solární kosmetika v prodeji</h2>
+        <p>Vyberte si z prémiových řad přímo v salonu. Správná kosmetika prodlouží váš opálenec a pečuje o pokožku.</p>
+      </div>
+
+      <div class="kosmetika-grid">
+        <div class="kosmetika-card reveal">
+          <div class="kosmetika-brand">ART OF SUN</div>
+          <h3>Individuální péče pro každý typ pleti</h3>
+          <p>Šest různých řad přizpůsobených každému typu pokožky. Komplexní péče od hlavy až k patě pro opálenou pokožku ošetřenou sluncem nebo UV zářením.</p>
+        </div>
+
+        <div class="kosmetika-card reveal reveal-delay-1">
+          <div class="kosmetika-brand">SCANSOLAR</div>
+          <h3>Přírodní kosmetika pro solárium</h3>
+          <p>Navržená speciálně pro opalování v solárních studiích. Kombinuje nejvyšší kvalitu s příznivou cenou — hydratuje před, během i po opalování a pomáhá dosáhnout dokonalého opálence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TIPY ═══ -->
+  <section id="tipy">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Rady a tipy</div>
+        <h2>Jak správně opalovat</h2>
+        <p>Bezpečné a zdravé opálení — 16 pravidel pro správné používání solária.</p>
+      </div>
+
+      <div class="tipy-grid">
+        <details class="tip-item reveal">
+          <summary class="tip-header">
+            <span class="tip-num">01</span>
+            <span class="tip-text">Vždy noste ochranné brýle</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Oči je nutné chránit speciálními solárními brýlemi po celou dobu opalování. UV záření může způsobit vážné poškození zraku.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-1">
+          <summary class="tip-header">
+            <span class="tip-num">02</span>
+            <span class="tip-text">Odstraňte make-up a parfém</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Před opalováním důkladně odstraňte veškerou kosmetiku, make-up a parfémy. Nevhodné přípravky mohou vyvolat alergické reakce nebo skvrny na pokožce.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-2">
+          <summary class="tip-header">
+            <span class="tip-num">03</span>
+            <span class="tip-text">Používejte pouze solární kosmetiku</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Před opalováním nanášejte výhradně přípravky určené pro solárium. Běžné krémy mohou blokovat záření nebo poškodit pokožku.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-3">
+          <summary class="tip-header">
+            <span class="tip-num">04</span>
+            <span class="tip-text">Opálujte se jen jednou denně</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Nikdy nenavštěvujte solárium vícekrát za den. Pokožka potřebuje čas na regeneraci po vystavení UV záření.</p>
+        </details>
+
+        <details class="tip-item reveal">
+          <summary class="tip-header">
+            <span class="tip-num">05</span>
+            <span class="tip-text">Nekombinujte solárium s přirozeným sluncem</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Ve stejný den, kdy jste navštívili solárium, se nevystavujte přímému slunečnímu záření. Hrozí přepálení pokožky.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-1">
+          <summary class="tip-header">
+            <span class="tip-num">06</span>
+            <span class="tip-text">Dodržujte doporučené časy</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Řiďte se doporučenými dobami opalování. Delší čas v kabince neznamená rychlejší opálení — pokožka má své limity.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-2">
+          <summary class="tip-header">
+            <span class="tip-num">07</span>
+            <span class="tip-text">Výsledky jsou individuální</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Každá pokožka reaguje jinak. Schopnost opálit se závisí na fototypu pleti a individuálních vlastnostech vaší pokožky.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-3">
+          <summary class="tip-header">
+            <span class="tip-num">08</span>
+            <span class="tip-text">Citlivost se mění během roku</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Citlivost pokožky na UV záření se liší v závislosti na ročním období. Zejména na jaře začínejte s kratšími časy.</p>
+        </details>
+
+        <details class="tip-item reveal">
+          <summary class="tip-header">
+            <span class="tip-num">09</span>
+            <span class="tip-text">Výsledky nejsou okamžité</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Po prvních 1–2 návštěvách výsledky nemusí být ihned patrné. Opálení se vyvíjí postupně s každou návštěvou.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-1">
+          <summary class="tip-header">
+            <span class="tip-num">10</span>
+            <span class="tip-text">Zvyšujte čas postupně</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Dobu opalování zvyšujte maximálně o 1–2 minuty na každou návštěvu. Nikdy neskákejte náhle na dlouhé časy.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-2">
+          <summary class="tip-header">
+            <span class="tip-num">11</span>
+            <span class="tip-text">Nesmíte se spálit</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Dbejte na to, aby pokožka nikdy nezčervenala. Spálení je signál poškození — vždy se vraťte k kratším časům.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-3">
+          <summary class="tip-header">
+            <span class="tip-num">12</span>
+            <span class="tip-text">Zákaz pro děti do 15 let</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Opalování v solárním studiu je přísně zakázáno osobám mladším 15 let.</p>
+        </details>
+
+        <details class="tip-item reveal">
+          <summary class="tip-header">
+            <span class="tip-num">13</span>
+            <span class="tip-text">24h interval po venkovním slunění</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Po pobytu venku na slunci nevstupujte do solária dříve než po 24 hodinách. Pokožka potřebuje čas na zotavení.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-1">
+          <summary class="tip-header">
+            <span class="tip-num">14</span>
+            <span class="tip-text">Léky a kontraceptiva zvyšují citlivost</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Některé léky, antikoncepce i kosmetické přípravky mohou zvýšit citlivost pokožky. Při pochybnostech se poraďte s lékařem.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-2">
+          <summary class="tip-header">
+            <span class="tip-num">15</span>
+            <span class="tip-text">Při problémech navštivte lékaře</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">Personál studia není zdravotnický personál a nemůže zodpovídat za zdravotní aspekty opalování. Při jakýchkoli potížích se obraťte na svého lékaře.</p>
+        </details>
+
+        <details class="tip-item reveal reveal-delay-3">
+          <summary class="tip-header">
+            <span class="tip-num">16</span>
+            <span class="tip-text">Používejte pouze soláriumspecifické přípravky</span>
+            <svg class="tip-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="tip-body">V solárním studiu smí být použity výhradně přípravky určené pro opalování v solárních studiích. Kosmetika s SPF nebo jiné přípravky jsou nevhodné.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALERIE ═══ -->
+  <section id="galerie">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Galerie</div>
+        <h2>Nahlédněte do studia</h2>
+        <p>Moderní, čisté a klimatizované prostředí s prémiovými Ergoline přístroji.</p>
+      </div>
+
+      <div class="galerie-grid">
+        <div class="galerie-item large reveal">
+          <div class="galerie-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Ergoline 900 Excellence IQ</span>
+          </div>
+          <div class="galerie-label">Ergoline 900 Excellence IQ — Kabinka č. 1</div>
+        </div>
+
+        <div class="galerie-item reveal reveal-delay-1">
+          <div class="galerie-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Kabinka č. 2</span>
+          </div>
+          <div class="galerie-label">Ergoline 700 Excellence Turbo Power</div>
+        </div>
+
+        <div class="galerie-item reveal reveal-delay-2">
+          <div class="galerie-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Interiér studia</span>
+          </div>
+          <div class="galerie-label">Interiér studia</div>
+        </div>
+
+        <div class="galerie-item reveal">
+          <div class="galerie-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Kabinka č. 3</span>
+          </div>
+          <div class="galerie-label">Ergoline 600 Avantgarde</div>
+        </div>
+
+        <div class="galerie-item reveal reveal-delay-1">
+          <div class="galerie-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Recepce</span>
+          </div>
+          <div class="galerie-label">Recepce a prodejna kosmetiky</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ KONTAKT ═══ -->
+  <section id="kontakt">
+    <div class="container">
+      <div class="kontakt-layout">
+        <div class="kontakt-info">
+          <div class="section-label reveal">Kontakt</div>
+          <h2 class="reveal">Kde nás najdete</h2>
+          <p class="reveal">Jsme v centru Uherského Hradiště, naproti domu Kohel. Neváhejte zavolat nebo prostě přijít.</p>
+
+          <div class="kontakt-cards">
+            <a href="tel:+420774600071" class="kontakt-card reveal">
+              <div class="kontakt-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.1 6.1l1.16-.84a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="kontakt-card-label">Telefon</div>
+                <div class="kontakt-card-value">+420 774 600 071</div>
+              </div>
+            </a>
+
+            <div class="kontakt-card reveal reveal-delay-1">
+              <div class="kontakt-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="kontakt-card-label">Adresa</div>
+                <div class="kontakt-card-value">Františkánská 1333<br>Uherské Hradiště 686 04</div>
+              </div>
+            </div>
+
+            <div class="kontakt-card reveal reveal-delay-2">
+              <div class="kontakt-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#F4A526" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="kontakt-card-label">Tip</div>
+                <div class="kontakt-card-value" style="font-size:0.88rem">Po 18:00 zvoňte u dveří</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <!-- Otevírací doba -->
+          <div class="hodiny-block">
+            <div class="hodiny-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <h3>Otevírací doba</h3>
+            </div>
+            <div class="hodiny-table">
+              <div class="hodiny-row">
+                <span class="hodiny-day">Pondělí – Čtvrtek</span>
+                <span class="hodiny-time">10:00 – 20:00</span>
+              </div>
+              <div class="hodiny-row">
+                <span class="hodiny-day">Pátek</span>
+                <span class="hodiny-time">10:00 – 18:00</span>
+              </div>
+              <div class="hodiny-row">
+                <span class="hodiny-day">Sobota</span>
+                <span class="hodiny-closed">ZAVŘENO</span>
+              </div>
+              <div class="hodiny-row">
+                <span class="hodiny-day">Neděle</span>
+                <span class="hodiny-closed">ZAVŘENO</span>
+              </div>
+            </div>
+            <div class="hodiny-note">⚡ Po 18:00 zvoňte!</div>
+          </div>
+
+          <!-- Letní provoz -->
+          <div class="hodiny-block hodiny-summer">
+            <div class="hodiny-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+              <h3 style="color: var(--coral)">Letní provoz (od 1. 7.)</h3>
+            </div>
+            <div class="hodiny-table">
+              <div class="hodiny-row">
+                <span class="hodiny-day">Pondělí – Čtvrtek</span>
+                <span class="hodiny-time">10:00–13:00 / 16:00–20:00</span>
+              </div>
+              <div class="hodiny-row">
+                <span class="hodiny-day">Pátek</span>
+                <span class="hodiny-time">10:00 – 13:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#hero" class="logo" style="display:inline-flex">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </div>
+          <span class="logo-text">Tropical<span>Sun</span></span>
+        </a>
+        <p>Solárium a kolagenárium v Uherském Hradišti. Prémiové Ergoline přístroje, klimatizované studio a profesionální obsluha.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigace</h4>
+        <ul class="footer-links">
+          <li><a href="#kabinky">Kabinky</a></li>
+          <li><a href="#proc-nas">O nás</a></li>
+          <li><a href="#cenik">Ceník</a></li>
+          <li><a href="#kosmetika">Kosmetika</a></li>
+          <li><a href="#tipy">Tipy a rady</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+420774600071">+420 774 600 071</a></li>
+          <li><span style="color:var(--ivory-dim)">Františkánská 1333</span></li>
+          <li><span style="color:var(--ivory-dim)">Uherské Hradiště 686 04</span></li>
+          <li style="margin-top:0.5rem">
+            <a href="https://mapy.cz" target="_blank" rel="noopener">Zobrazit na mapě →</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Tropical Sun — Solárium &amp; Kolagenárium Uherské Hradiště</p>
+      <p>Všechna práva vyhrazena</p>
+    </div>
+  </footer>
+
+  <!-- ═══ JAVASCRIPT ═══ -->
+  <script>
+    // ── Hamburger menu ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+
+    function closeMobileNav() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    }
+
+    // Close on outside click
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+        closeMobileNav();
+      }
+    });
+
+    // ── Intersection Observer (reveal animations) ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Nav scroll effect ──
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        nav.style.background = 'rgba(21,9,40,0.92)';
+      } else {
+        nav.style.background = 'rgba(21,9,40,0.7)';
+      }
+    }, { passive: true });
+
+    // ── Active nav link highlight ──
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+      });
+      navLinks.forEach(a => {
+        a.style.color = '';
+        if (a.getAttribute('href') === `#${current}`) {
+          a.style.color = 'var(--gold)';
+        }
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
